@@ -81,7 +81,7 @@ micros = ceil(ordinary * inputRate + cacheRead * readRate
             + output * outputRate)
 ```
 
-To compare cache strategies, use the same model, route, tool definitions and authorized history. Separate initial and continuation calls. Count cache reads, ordinary input, short writes, long writes and output from receipts. Compare aggregate billed cost including promotions, misses, auxiliary calls and writes. A checkpoint on the wire alone proves no savings. For the weighted read share, divide total cached reads by total input across the sample. The two small samples in the README came from different conversations and do not isolate the effect of a 12-hour write.
+To compare cache strategies, use the same model, route, tool definitions and authorized history. Separate initial and continuation calls. Count cache reads, ordinary input, short writes, long writes and output from receipts. Compare aggregate billed cost including promotions, misses, auxiliary calls and writes. A checkpoint on the wire alone proves no savings. For the weighted read share, divide total cached reads by total input across the sample. To measure net savings from the 12-hour tier, compare total costs with 30-minute caching alone and with layered caching, keeping the request sequence and timing the same.
 
 ## Acceptance examples
 
