@@ -1,0 +1,11 @@
+{
+  "name": "everwick", "version": "0.2.0-preview", "type": "module",
+  "private": true, "license": "UNLICENSED",
+  "engines": {"node": ">=24.15.0 <25"},
+  "scripts": {
+    "start":"node bin/server.mjs",
+    "worker":"node bin/worker.mjs",
+    "test":"node --test tests/*.test.mjs"
+  },
+  "dependencies": {"js-tiktoken":"1.0.21"}
+}
