@@ -1,6 +1,6 @@
 {
   "name": "everwick", "version": "0.2.0-preview", "type": "module",
-  "private": true, "license": "UNLICENSED",
+  "private": true, "license": "SEE LICENSE IN LICENSE",
   "engines": {"node": ">=24.15.0 <25"},
   "scripts": {
     "start":"node bin/server.mjs",

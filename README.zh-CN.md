@@ -254,7 +254,13 @@ npm start -- (Resolve-Path ./examples/config.mjs).Path
 
 ## License
 
-当前预览版保留 [UNLICENSED](LICENSE) 状态，尚未授予商业或非商业使用许可。第三方依赖沿用各自的许可证。
+Copyright (c) 2026 Everwick contributors
+
+Everwick 采用 [Everwick 非商业源码可用许可证 1.0](LICENSE)。个人可出于非商业目的自建、学习、研究、修改及免费分享。教育机构及非营利公益机构可用于非商业教学、研究和公益活动。
+
+禁止商业使用、付费转售、收费托管及捆绑到收费产品或服务中。分享时须保留许可和相关声明，标明修改内容与日期，并对衍生修改沿用相同条款。第三方组件保留各自的许可。
+
+[中文条款](docs/license.zh-CN.md) · [English terms](docs/license.en.md) · 中英文文本如有差异，以中文为准。
 
 [第三方依赖](docs/DEPENDENCIES.md) · [第三方许可声明](THIRD_PARTY_NOTICES)
 

@@ -254,7 +254,13 @@ Run `npm test` to reproduce the automated checks on the core workflows. See the 
 
 ## License
 
-This preview is [UNLICENSED](LICENSE). No commercial or noncommercial license has been granted. Third-party dependencies retain their own licenses.
+Copyright (c) 2026 Everwick contributors
+
+Everwick is available under the [Everwick Noncommercial Source-Available License 1.0](LICENSE). Individuals may self-host, study, research, modify and share the software at no charge for noncommercial purposes. Educational institutions and nonprofit public-benefit organizations may use it for noncommercial teaching, research and public-benefit activities.
+
+Commercial use, resale, paid hosting and bundling with paid products or services are prohibited. When sharing copies, keep the license and notices, identify changes and their dates, and distribute derivative modifications under the same terms. Third-party components retain their own licenses.
+
+[English terms](docs/license.en.md) · [中文条款](docs/license.zh-CN.md) · The Chinese text controls if the two versions differ.
 
 [Dependencies](docs/DEPENDENCIES.md) · [Third-party notices](THIRD_PARTY_NOTICES)
 

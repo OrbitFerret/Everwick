@@ -1,8 +1,10 @@
 Everwick third-party notices
 
-These notices apply to the dependencies identified below. They do not
-license Everwick itself. The source package does not bundle these packages
-or their tokenizer data.
+Everwick's original code and documentation are covered by the Everwick
+Noncommercial Source-Available License 1.0 in LICENSE. The dependencies
+listed below retain their own MIT licenses and copyright notices. The
+Everwick license does not restrict the rights those licenses grant.
+The source archive does not bundle these packages or their tokenizer data.
 
 js-tiktoken 1.0.21
 ==================
