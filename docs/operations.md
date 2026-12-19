@@ -5,6 +5,7 @@
 - [Checkpoints and cost accounting](cache.md)
 - [Thresholds and recovery](compaction.md)
 - [Uploads and original image retrieval](images.md)
+- [Hosted chat guide](hosted.md) · [Memory model and MCP](memory-system.md) · [Dreaming](dreaming.md)
 - [Memory adapters and retrieval settings](memory.md)
 - [Rooms and handoffs](continuity.md)
 - [Worker policy and delivery](activity.md)

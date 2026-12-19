@@ -5,6 +5,7 @@
 - [断点配置与费用计算](cache.zh-CN.md)
 - [压缩水位与恢复](compaction.zh-CN.md)
 - [图片上传与原图回读](images.zh-CN.md)
+- [官端指南](hosted.zh-CN.md) · [记忆体系与 MCP](memory-system.zh-CN.md) · [Dreaming](dreaming.zh-CN.md)
 - [记忆库接口与检索参数](memory.zh-CN.md)
 - [房间配置与话题交接](continuity.zh-CN.md)
 - [后台任务与投递](activity.zh-CN.md)

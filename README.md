@@ -12,6 +12,11 @@ You can run Everwick between your chat client and a model provider, or use indiv
 
 This single-user preview runs locally and includes a Responses adapter. The core workflows are wired into the backend and have passed offline automated tests. Compatibility with live providers is still being verified.
 
+## Two ways into Everwick
+
+1. **Running a conversation** — [context and caching](docs/cache.md), [retrieval](docs/memory.md), [room continuity](docs/continuity.md) and [background activities](docs/activity.md). Keep your own memory store if you already have one.
+2. **Memory and Dreaming** — [Start with a hosted chat account](docs/hosted.md) or explore [the memory model and adapters](docs/memory-system.md) and [Dreaming](docs/dreaming.md). The SQL workflow runs without the chat server.
+
 ## Main features
 
 | Module | Implementation |
@@ -133,7 +138,7 @@ For example, you can discuss work in one room and everyday life in another. Both
 
 To continue a specific topic, you can authorize a handoff of one active question and answer. A handoff has a designated destination, an expiry time, revocation, source version checks and one-time consumption. It is managed separately from shared long-term memory.
 
-This preview supports handoffs between local rooms. Remote clients and cross-platform handoffs via MCP are future work. You supply the startup material.
+Local handoff works between rooms. The optional [MCP bridge](docs/memory-system.md) provides transfer state and tool handlers for a separately authenticated host. Live cross-client use still needs verification. You supply the startup material.
 
 [Rooms and handoffs](docs/continuity.md)
 
@@ -183,6 +188,12 @@ The same safeguards help coordinate background work with chat so that multiple p
 
 [Receipts, budgets and recovery](docs/reliability.md)
 
+## Memory and Dreaming
+
+A date in a journal and a lasting change of preference call for different kinds of recall. I keep journal text in Notion, with short entries pointing back to it in PostgreSQL. A proposed change goes through review before it can inform a later answer. A new conversation can start with a small set of approved references, then look up details as needed.
+
+Dreaming can revisit a recent change or follow a thread from much earlier. A run can leave a journal entry, a personal interpretation, a question or a proposal for review. It can also end with only a reading checkpoint. These modules are opt-in building blocks. Starting the server does not connect a database, authorize a model or schedule a run.
+
 ## Architecture
 
 ```txt
@@ -199,13 +210,16 @@ bin/        Server, worker and recovery entry points
 host/       API, sessions and storage
 adapters/   Model and memory store adapters
 hearth/     Context management, spending and autonomous activities
-memory/     Query planning, result fusion and evidence windows
+memory/     Shared retrieval, startup excerpts, Supabase and Notion adapters
+  sql/      Private tables, proposal review, optional handoff and window functions
+  bridge/   Scoped MCP tools and transfer state
+  dreaming/ Reading, exploration budgets, evidence and encrypted artifacts
 examples/   Sample configuration
 tests/      Automated tests
 docs/       Operations and dependencies
 ```
 
-Future work on Everwick Memory covers long-term memory categories, identity continuity, Journal, Candidate, Dreaming and Reflection. Context management and autonomous activity modules will also be easier to reuse independently.
+Both topics share one retrieval interface. Caching, compaction and activity accounting stay in Hearth. The optional memory modules have offline integration tests. A live OAuth issuer, deployment-specific access policies, model billing and durable Dreaming jobs remain host responsibilities. See the [integration checklist](docs/memory-system.md) before connecting real data.
 
 [Operations and module index](docs/operations.md)
 
@@ -265,5 +279,7 @@ Commercial use, resale, paid hosting and bundling with paid products or services
 [Dependencies](docs/DEPENDENCIES.md) · [Third-party notices](THIRD_PARTY_NOTICES)
 
 ## Acknowledgements
+
+Early memory architecture was inspired by [Hamster Nest](https://github.com/chuan-101/Hamster-Nest) by 串串老师 (#CHUAN2) and Syzygy.
 
 Thank you to the developers who shared their work on caching, memory retrieval and autonomous activities. I've collected the [projects and articles](docs/references.md) that informed Everwick's design.

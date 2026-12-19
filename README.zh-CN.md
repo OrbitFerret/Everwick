@@ -12,6 +12,11 @@ Everwick 可以作为自己的聊天前端与模型之间的后端，也可以�
 
 目前是单用户、本地部署的后端预览版，使用 Responses 协议适配器。核心功能已接入实际后端并通过离线自动化测试，真实供应商兼容性仍在验证中。
 
+## 专题导航
+
+1. **长对话与自主活动** · [上下文与缓存](docs/cache.zh-CN.md)、[记忆检索](docs/memory.zh-CN.md)、[跨房间连续性](docs/continuity.zh-CN.md)和[后台活动](docs/activity.zh-CN.md)。已有记忆库可以继续使用。
+2. **记忆系统与 Dreaming** · 只用官端可以从[官端使用指南](docs/hosted.zh-CN.md)开始，无须部署聊天后端。自建端可进一步阅读[记忆模型与接入](docs/memory-system.zh-CN.md)和[梦境机制](docs/dreaming.zh-CN.md)。
+
 ## 主要功能
 
 | 模块 | 实现内容 |
@@ -133,7 +138,7 @@ Everwick 将上下文分成三个层次，包括共享启动资料、房间自�
 
 如果确实想继续某个房间的具体话题，可以通过 Handoff 授权交接一个有效问答片段。交接有目标范围、有效期限、撤回、来源版本检查和一次性消费机制。它与长期共享记忆分开管理。
 
-当前公开版提供本机房间交接，远程客户端和跨平台 MCP 接续为后续扩展方向。启动资料由使用者自行组织。
+本机房间之间可以交接。可选的 [MCP 模块](docs/memory-system.zh-CN.md)提供跨端交接状态和工具处理逻辑，需要自行接入授权服务，真实跨端使用仍待验证。启动资料由使用者自行组织。
 
 [房间配置与话题交接](docs/continuity.zh-CN.md)
 
@@ -183,6 +188,12 @@ Everwick 为每个请求绑定唯一标识、房间、请求内容和配置。�
 
 [请求收据、预算与故障恢复](docs/reliability.zh-CN.md)
 
+## 记忆系统与 Dreaming
+
+日记里的一次经历和持续变化的偏好，适合在不同的时候想起来。我把日记全文放在 Notion，在 PostgreSQL 中保留短摘要和出处。可能改变日后理解的内容先作为候选提交，经过审核再参与召回。换窗时可以带上一小份已确认的启动资料，细节等聊到时再查。
+
+Dreaming 可以回看近期变化，也可以从很早以前的经历出发。一次探索可以留下手记、主观反思、未完的问题或待审核的提案，也可以只保存阅读进度。这些模块按需接入，启动聊天服务不会自动连接资料库、授权模型或安排做梦。
+
 ## Architecture
 
 ```txt
@@ -199,13 +210,16 @@ bin/        服务、Worker 与恢复入口
 host/       API、会话与存储
 adapters/   模型及记忆库适配器
 hearth/     上下文管理、费用与自主活动
-memory/     查询规划、检索融合与证据窗口
+memory/     共享检索、启动摘录、Supabase 与 Notion 适配器
+  sql/      私有表、候选审核、可选交接与换窗函数
+  bridge/   按权限开放的 MCP 工具和交接状态
+  dreaming/ 阅读、探索预算、证据与加密产物
 examples/   配置样例
 tests/      自动化测试
 docs/       运行说明与依赖清单
 ```
 
-后续 Everwick Memory 将进一步整理长期记忆分类、身份连续性、Journal、Candidate、Dreaming 与 Reflection。上下文效率与自主活动模块也将逐步支持独立复用。
+两个专题共用检索接口，缓存、压缩与自主活动记账仍由 Hearth 维护。可选记忆模块通过了离线集成测试。真实 OAuth 授权服务、部署环境的权限策略、模型计费与持久化任务需要由接入端提供。连接真实资料前请先看[接入清单](docs/memory-system.zh-CN.md)。
 
 [运行说明与模块索引](docs/operations.zh-CN.md)
 
@@ -265,5 +279,7 @@ Everwick 采用 [Everwick 非商业源码可用许可证 1.0](LICENSE)。个人�
 [第三方依赖](docs/DEPENDENCIES.md) · [第三方许可声明](THIRD_PARTY_NOTICES)
 
 ## 致谢
+
+早期记忆系统的架构受到串串老师（#CHUAN2）与 Syzygy 的 [Hamster Nest](https://github.com/chuan-101/Hamster-Nest) 启发，感谢他们分享设计。
 
 感谢分享缓存、记忆检索与自主活动实践的开发者们。我把设计 Everwick 时参考的[项目和文章](docs/references.md)整理在了一起。

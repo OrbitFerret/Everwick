@@ -16,6 +16,8 @@ These projects and articles informed the design of Everwick. Each link points to
 
 ## Memory & Retrieval · 记忆与检索
 
+- [串串老师 (#CHUAN2) & Syzygy · Hamster Nest](https://github.com/chuan-101/Hamster-Nest) — An early influence on how I approached persistent memory and continuity across conversations. 早期记忆架构与跨会话延续的启发。感谢串串老师与 Syzygy 的分享。
+
 - [lilysttail/Resurface](https://github.com/lilysttail/Resurface) — Evidence retrieval and neighboring turns · 原文证据与相邻轮次
 - [Ivyy-Ting/companion-memory](https://github.com/Ivyy-Ting/companion-memory) — Layered memory and event indexes · 记忆分层与事件索引
 - [blueberriely/memory-gateway](https://github.com/blueberriely/memory-gateway) — Deciding when to retrieve and how to filter results · 召回时机与候选过滤

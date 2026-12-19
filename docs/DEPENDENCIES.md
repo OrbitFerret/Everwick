@@ -4,6 +4,7 @@ The candidate targets Node.js 24.15 through 24.x and uses its built-in SQLite, c
 
 | Locked dependency | Purpose | Declared license | Review |
 | --- | --- | --- | --- |
+| @electric-sql/pglite 0.4.6 | Development only, isolated PostgreSQL tests | Apache-2.0. Package LICENSE checked. No PostgreSQL or WASM binary is vendored. Review embedded notices before redistributing binaries. |
 | js-tiktoken 1.0.21 | Local o200k token estimates | MIT | Upstream license checked. Review tokenizer data terms before bundling the data. |
 | base64-js 1.5.1 | Transitive decoding dependency | MIT | Package contains a license file, copyright 2014 Jameson Little. Retain the notice if redistributing. |
 

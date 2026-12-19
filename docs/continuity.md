@@ -56,7 +56,7 @@ Enable `handoff: true`. After completing `client_turn_0001` in `main`, send the 
 
 The target holds one current revision. Use `expected: null` only when no previous revision exists. For later changes, including `ignore` or `revoke`, send the current revision as `expected` with the corresponding origin. On `conflict`, reread the target before deciding whether to proceed.
 
-Accept a live transfer with `accept` set to its revision on the next target chat. Only the selected question and answer enter that request. Consumption commits with the answer. A source replacement or 24-hour expiry invalidates pending access. Revocation cannot erase a prior response. The [storage transaction](../host/storage.mjs) transfers text only. A room handoff grants no right to read another room's photos. Remote identity and cross-platform handoffs are outside this preview.
+Accept a live transfer with `accept` set to its revision on the next target chat. Only the selected question and answer enter that request. Consumption commits with the answer. A source replacement or 24-hour expiry invalidates pending access. Revocation cannot erase a prior response. The [storage transaction](../host/storage.mjs) transfers text only. A room handoff grants no right to read another room's photos. For transfers across clients, the optional [MCP bridge](memory-system.md) has a separate slot and consumes on resume. It requires an external identity service.
 
 ## Acceptance examples
 
