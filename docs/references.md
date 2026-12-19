@@ -16,7 +16,8 @@ These projects and articles informed the design of Everwick. Each link points to
 
 ## Memory & Retrieval · 记忆与检索
 
-- [串串老师 (#CHUAN2) & Syzygy · Hamster Nest](https://github.com/chuan-101/Hamster-Nest) — An early influence on how I approached persistent memory and continuity across conversations. 早期记忆架构与跨会话延续的启发。感谢串串老师与 Syzygy 的分享。
+- [串串老师 (#CHUAN2) · Hamster Nest](https://github.com/chuan-101/Hamster-Nest) — The early design inspired the use of a shared Supabase store across clients. The link points to the later project featuring Syzygy. This credit is for the original idea. 感谢串串老师早期分享用 Supabase 连接不同聊天端的思路。链接指向后来包含 Syzygy 的项目，致谢针对早期架构理念，未采用后续项目的实现。
+- [OpenAI · Dreaming: Better memory for a more helpful ChatGPT](https://openai.com/index/chatgpt-memory-dreaming/) — Revisiting memories outside a live conversation inspired [Dreaming](dreaming.md). Everwick’s two stages, reflections and open threads are independent designs. 在对话之外重新整理记忆的启发，浅梦、深梦与未完探索的具体设计见[专题三](dreaming.zh-CN.md)。
 
 - [lilysttail/Resurface](https://github.com/lilysttail/Resurface) — Evidence retrieval and neighboring turns · 原文证据与相邻轮次
 - [Ivyy-Ting/companion-memory](https://github.com/Ivyy-Ting/companion-memory) — Layered memory and event indexes · 记忆分层与事件索引

@@ -15,7 +15,7 @@ This single-user preview runs locally and includes a Responses adapter. The core
 ## Two ways into Everwick
 
 1. **Running a conversation** — [context and caching](docs/cache.md), [retrieval](docs/memory.md), [room continuity](docs/continuity.md) and [background activities](docs/activity.md). Keep your own memory store if you already have one.
-2. **Memory and Dreaming** — [Start with a hosted chat account](docs/hosted.md) or explore [the memory model and adapters](docs/memory-system.md) and [Dreaming](docs/dreaming.md). The SQL workflow runs without the chat server.
+2. **Memory and Dreaming** · [Memory overview](docs/memory-overview.md) with three guides for hosted and self-hosted chat.
 
 ## Main features
 
@@ -112,7 +112,7 @@ For example, someone might ask, “When we were getting the exhibits ready last 
 - **Evidence windows** draw on authorized, versioned sources. They preserve nearby qualifications and corrections where possible and filter out material already present in recent turns.
 - **The main model judges relevance.** It can discard unrelated passages and say when the available evidence is insufficient.
 
-An existing memory store can keep its categories, embedding model, database and access rules. Connect it through the lexical search, semantic search and source-reading interfaces. This preview provides read-only access to memory. Memory writes, journals, reflections and Dreaming will be covered separately.
+An existing memory store can keep its categories, embedding model, database and access rules. Connect it through the lexical search, semantic search and source-reading interfaces. Chat retrieval is read-only. The [memory modules](docs/memory-overview.md) handle proposals, journal references and Dreaming separately.
 
 [Memory adapters and retrieval settings](docs/memory.md)
 
@@ -190,9 +190,11 @@ The same safeguards help coordinate background work with chat so that multiple p
 
 ## Memory and Dreaming
 
-A date in a journal and a lasting change of preference call for different kinds of recall. I keep journal text in Notion, with short entries pointing back to it in PostgreSQL. A proposed change goes through review before it can inform a later answer. A new conversation can start with a small set of approved references, then look up details as needed.
+I started keeping a journal in Notion and a shared memory store in Supabase while I was still using a hosted chat app. I reviewed proposed memories myself. Later I brought the same workflow to my own backend, adding hybrid retrieval, continuity across rooms and clients, and two ways to revisit the past through Dreaming.
 
-Dreaming can revisit a recent change or follow a thread from much earlier. A run can leave a journal entry, a personal interpretation, a question or a proposal for review. It can also end with only a reading checkpoint. These modules are opt-in building blocks. Starting the server does not connect a database, authorize a model or schedule a run.
+You can keep using a hosted app and follow the journal and review workflow without deploying a server. If you already run a memory store, you can use just the adapters or the handoff mechanism. The Dreaming guide also stands on its own if you’re interested in revisiting old entries, keeping reflections and leaving a question open.
+
+[Start with the memory overview](docs/memory-overview.md)
 
 ## Architecture
 
@@ -280,6 +282,6 @@ Commercial use, resale, paid hosting and bundling with paid products or services
 
 ## Acknowledgements
 
-Early memory architecture was inspired by [Hamster Nest](https://github.com/chuan-101/Hamster-Nest) by 串串老师 (#CHUAN2) and Syzygy.
+Thanks to 串串老师 (#CHUAN2) for sharing the early [Hamster Nest](https://github.com/chuan-101/Hamster-Nest) architecture, which inspired the idea of sharing memory across conversations.
 
 Thank you to the developers who shared their work on caching, memory retrieval and autonomous activities. I've collected the [projects and articles](docs/references.md) that informed Everwick's design.
